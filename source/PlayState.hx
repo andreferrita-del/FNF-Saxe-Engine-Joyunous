@@ -929,7 +929,7 @@ function createCharacters():Void
 
     function createGroups():Void
     {
-        notes = new FlxTypedGroup<Note>();
+        notes = new FlxTypedGroup();
         notes.active = false;
         add(notes);
     }
