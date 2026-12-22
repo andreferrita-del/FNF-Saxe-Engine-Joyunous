@@ -51,7 +51,7 @@ class PlayState extends FlxState
     var noteType:String;
 }> = [];
 
-    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 2147483647;
+    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1064;
     static inline var MIN_SPAWN_LOOKAHEAD:Float = 50;
 
     public static var STRUM_X:Float = 42;
@@ -70,7 +70,7 @@ class PlayState extends FlxState
     public var songSpeed:Float = 1;
     public var spawnTime:Float = 2000;
 
-    static inline var MAX_RENDERED_NOTES_PER_FRAME:Int = 1024;
+    static inline var MAX_RENDERED_NOTES_PER_FRAME:Int = 64;
 
     // Countdown system (not inclused broooo)
 /*public var countdownTimer:FlxTimer;
