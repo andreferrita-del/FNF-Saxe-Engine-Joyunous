@@ -141,9 +141,9 @@ class EventLoader
                 playAnimation(value1, value2);
                 
             case "Opponent Fade":
-                fadeCharacter(PlayState.instance.dad, value1, value2);
+                fadeCharacter(PlayState.dad, value1, value2);
             case "bf fade":
-                fadeCharacter(PlayState.instance.boyfriend, value1, value2);
+                fadeCharacter(PlayState.boyfriend, value1, value2);
 
             default:
                 trace("EventLoader: Unknown event: " + name);
@@ -167,13 +167,13 @@ private function playAnimation(
     switch (characterName.toLowerCase())
     {
         case "dad", "opponent":
-            character = PlayState.instance.dad;
+            character = PlayState.dad;
 
         case "bf", "boyfriend", "player":
-            character = PlayState.instance.boyfriend;
+            character = PlayState.boyfriend;
 
         case "gf", "girlfriend":
-            character = PlayState.instance.gf;
+            character = PlayState.gf;
 
         default:
             trace("EventLoader: Unknown animation character: " + characterName);
@@ -273,17 +273,17 @@ private function fadeCharacter(
 
     if (duration <= 0)
     {
-        PlayState.instance.defaultCamZoom = zoom;
-        PlayState.instance.camGame.zoom = zoom;
+        PlayState.defaultCamZoom = zoom;
+        PlayState.camGame.zoom = zoom;
         return;
     }
 
-    cancelTween(PlayState.instance.camGame);
+    cancelTween(PlayState.camGame);
 
-    PlayState.instance.defaultCamZoom = zoom;
+    PlayState.defaultCamZoom = zoom;
 
     FlxTween.tween(
-        PlayState.instance.camGame,
+        PlayState.camGame,
         {zoom: zoom},
         duration,
         {
@@ -311,13 +311,13 @@ private function fadeCharacter(
         switch (characterType)
         {
             case 0:
-                oldCharacter = PlayState.instance.boyfriend;
+                oldCharacter = PlayState.boyfriend;
 
             case 1:
-                oldCharacter = PlayState.instance.dad;
+                oldCharacter = PlayState.dad;
 
             case 2:
-                oldCharacter = PlayState.instance.gf;
+                oldCharacter = PlayState.gf;
 
             default:
                 trace("EventLoader: Invalid character type: " + value1);
@@ -339,23 +339,23 @@ private function fadeCharacter(
             isPlayer
         );
 
-        newCharacter.cameras = [PlayState.instance.camGame];
+        newCharacter.cameras = [PlayState.camGame];
 
-        PlayState.instance.remove(oldCharacter, true);
+        PlayState.remove(oldCharacter, true);
         oldCharacter.destroy();
 
-        PlayState.instance.add(newCharacter);
+        PlayState.add(newCharacter);
 
         switch (characterType)
         {
             case 0:
-                PlayState.instance.boyfriend = newCharacter;
+                PlayState.boyfriend = newCharacter;
 
             case 1:
-                PlayState.instance.dad = newCharacter;
+                PlayState.dad = newCharacter;
 
             case 2:
-                PlayState.instance.gf = newCharacter;
+                PlayState.gf = newCharacter;
         }
 
         trace("EventLoader: Character changed to " + value2);
@@ -381,10 +381,10 @@ private function fadeCharacter(
         );
 
         flash.scrollFactor.set(0, 0);
-        flash.cameras = [PlayState.instance.camHUD];
+        flash.cameras = [PlayState.camHUD];
         flash.alpha = 1;
 
-        PlayState.instance.add(flash);
+        PlayState.add(flash);
 
         FlxTween.tween(
             flash,
@@ -394,7 +394,7 @@ private function fadeCharacter(
                 ease: FlxEase.linear,
                 onComplete: function(_)
                 {
-                    PlayState.instance.remove(flash, true);
+                    PlayState.remove(flash, true);
                     flash.destroy();
                 }
             }
@@ -418,7 +418,7 @@ private function fadeCharacter(
         );
 
         cinematicUpper.scrollFactor.set(0, 0);
-        cinematicUpper.cameras = [PlayState.instance.camHUD];
+        cinematicUpper.cameras = [PlayState.camHUD];
 
         cinematicLower = new FlxSprite(0, FlxG.height);
         cinematicLower.makeGraphic(
@@ -428,10 +428,10 @@ private function fadeCharacter(
         );
 
         cinematicLower.scrollFactor.set(0, 0);
-        cinematicLower.cameras = [PlayState.instance.camHUD];
+        cinematicLower.cameras = [PlayState.camHUD];
 
-        PlayState.instance.add(cinematicUpper);
-        PlayState.instance.add(cinematicLower);
+        PlayState.add(cinematicUpper);
+        PlayState.add(cinematicLower);
 
         cinematicCreated = true;
     }
@@ -444,10 +444,10 @@ private function fadeCharacter(
     {
         originalReceptorY = [];
 
-        if (PlayState.instance == null || PlayState.instance.strumLineNotes == null)
+        if (PlayState == null || PlayState.strumLineNotes == null)
             return;
 
-        for (receptor in PlayState.instance.strumLineNotes.members)
+        for (receptor in PlayState.strumLineNotes.members)
         {
             if (receptor == null)
                 continue;
@@ -458,10 +458,10 @@ private function fadeCharacter(
 
     private function moveReceptors(targetY:Float):Void
     {
-        if (PlayState.instance.strumLineNotes == null)
+        if (PlayState.strumLineNotes == null)
             return;
 
-        for (receptor in PlayState.instance.strumLineNotes.members)
+        for (receptor in PlayState.strumLineNotes.members)
         {
             if (receptor == null)
                 continue;
@@ -481,12 +481,12 @@ private function fadeCharacter(
 
     private function restoreReceptors():Void
     {
-        if (PlayState.instance.strumLineNotes == null)
+        if (PlayState.strumLineNotes == null)
             return;
 
         var index = 0;
 
-        for (receptor in PlayState.instance.strumLineNotes.members)
+        for (receptor in PlayState.strumLineNotes.members)
         {
             if (receptor == null)
                 continue;
@@ -516,10 +516,10 @@ private function fadeCharacter(
     private function cinematicHud(alpha:Float):Void
     {
         var objects:Array<Dynamic> = [
-            PlayState.instance.healthBar,
-            PlayState.instance.scoreTxt,
-            PlayState.instance.healthTxt,
-            PlayState.instance.songTxt
+            PlayState.healthBar,
+            PlayState.scoreTxt,
+            PlayState.healthTxt,
+            PlayState.songTxt
         ];
 
         for (object in objects)
@@ -556,7 +556,7 @@ private function fadeCharacter(
 
         if (start == 1)
         {
-            var targetY = PlayState.instance.downScroll ? 530 : 120;
+            var targetY = PlayState.downScroll ? 530 : 120;
 
             cancelTween(cinematicUpper);
             cancelTween(cinematicLower);
@@ -564,7 +564,7 @@ private function fadeCharacter(
             FlxTween.tween(
                 cinematicUpper,
                 {
-                    y: PlayState.instance.downScroll ? -50 : 0
+                    y: PlayState.downScroll ? -50 : 0
                 },
                 0.5,
                 {
@@ -575,7 +575,7 @@ private function fadeCharacter(
             FlxTween.tween(
                 cinematicLower,
                 {
-                    y: PlayState.instance.downScroll ? 650 : 600
+                    y: PlayState.downScroll ? 650 : 600
                 },
                 0.5,
                 {
@@ -651,10 +651,10 @@ private function fadeCharacter(
         if (duration < 0)
             duration = 0;
 
-        cancelTween(PlayState.instance.camHUD);
+        cancelTween(PlayState.camHUD);
 
         FlxTween.tween(
-            PlayState.instance.camHUD,
+            PlayState.camHUD,
             {alpha: alpha},
             duration,
             {
@@ -681,10 +681,10 @@ private function fadeCharacter(
         );
 
         fadeScreen.scrollFactor.set(0, 0);
-        fadeScreen.cameras = [PlayState.instance.camHUD];
+        fadeScreen.cameras = [PlayState.camHUD];
         fadeScreen.alpha = 0;
 
-        PlayState.instance.add(fadeScreen);
+        PlayState.add(fadeScreen);
     }
 
     private function fadeScreenEvent(
@@ -747,10 +747,10 @@ private function fadeCharacter(
         );
 
         text.scrollFactor.set(0, 0);
-        text.cameras = [PlayState.instance.camHUD];
+        text.cameras = [PlayState.camHUD];
         text.alpha = 0;
 
-        PlayState.instance.add(text);
+        PlayState.add(text);
         fadeTexts.push(text);
 
         FlxTween.tween(
@@ -775,7 +775,7 @@ private function fadeCharacter(
                                 onComplete: function(_)
                                 {
                                     if (PlayState != null)
-                                        PlayState.instance.remove(text, true);
+                                        PlayState.remove(text, true);
 
                                     text.destroy();
                                     fadeTexts.remove(text);
@@ -812,7 +812,7 @@ private function fadeCharacter(
 
     private function updateTrails(elapsed:Float):Void
     {
-        if (trailDadEnabled && PlayState.instance.dad != null)
+        if (trailDadEnabled && PlayState.dad != null)
         {
             trailTimerDad += elapsed;
 
@@ -821,14 +821,14 @@ private function fadeCharacter(
                 trailTimerDad = 0;
 
                 createTrail(
-                    PlayState.instance.dad,
+                    PlayState.dad,
                     dadTrails,
                     0xFFFF00FF
                 );
             }
         }
 
-        if (trailBfEnabled && PlayState.instance.boyfriend != null)
+        if (trailBfEnabled && PlayState.boyfriend != null)
         {
             trailTimerBf += elapsed;
 
@@ -837,7 +837,7 @@ private function fadeCharacter(
                 trailTimerBf = 0;
 
                 createTrail(
-                    PlayState.instance.boyfriend,
+                    PlayState.boyfriend,
                     bfTrails,
                     0xFFFF3D6E
                 );
@@ -874,9 +874,9 @@ private function fadeCharacter(
         trail.alpha = 0.6;
 
         trail.scrollFactor.copyFrom(character.scrollFactor);
-        trail.cameras = [PlayState.instance.camGame];
+        trail.cameras = [PlayState.camGame];
 
-        PlayState.instance.add(trail);
+        PlayState.add(trail);
 
         trailList.push(trail);
 
@@ -886,7 +886,7 @@ private function fadeCharacter(
 
             if (oldTrail != null)
             {
-                PlayState.instance.remove(oldTrail, true);
+                PlayState.remove(oldTrail, true);
                 oldTrail.destroy();
             }
         }
@@ -915,7 +915,7 @@ private function fadeCharacter(
             {
                 if (trail != null)
                 {
-                    PlayState.instance.remove(trail, true);
+                    PlayState.remove(trail, true);
                     trail.destroy();
                 }
 
@@ -937,7 +937,7 @@ private function fadeCharacter(
 
             cancelTween(trail);
 
-            PlayState.instance.remove(trail, true);
+            PlayState.remove(trail, true);
             trail.destroy();
         }
     }
@@ -950,12 +950,12 @@ private function fadeCharacter(
     {
         active = false;
 
-        if (PlayState.instance != null)
+        if (PlayState != null)
         {
             if (cinematicUpper != null)
             {
                 cancelTween(cinematicUpper);
-                PlayState.instance.remove(cinematicUpper, true);
+                PlayState.remove(cinematicUpper, true);
                 cinematicUpper.destroy();
                 cinematicUpper = null;
             }
@@ -963,7 +963,7 @@ private function fadeCharacter(
             if (cinematicLower != null)
             {
                 cancelTween(cinematicLower);
-                PlayState.instance.remove(cinematicLower, true);
+                PlayState.remove(cinematicLower, true);
                 cinematicLower.destroy();
                 cinematicLower = null;
             }
@@ -971,7 +971,7 @@ private function fadeCharacter(
             if (fadeScreen != null)
             {
                 cancelTween(fadeScreen);
-                PlayState.instance.remove(fadeScreen, true);
+                PlayState.remove(fadeScreen, true);
                 fadeScreen.destroy();
                 fadeScreen = null;
             }
@@ -985,7 +985,7 @@ private function fadeCharacter(
                     continue;
 
                 cancelTween(text);
-                PlayState.instance.remove(text, true);
+                PlayState.remove(text, true);
                 text.destroy();
             }
         }
