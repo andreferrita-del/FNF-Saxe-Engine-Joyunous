@@ -1541,7 +1541,6 @@ var noteType = chartNote.type;
         if (note.hitCausesMiss)
         {
             noteMiss(note);
-            removeNote(note);
             return;
         }
 
