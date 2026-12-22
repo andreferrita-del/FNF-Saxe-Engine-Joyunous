@@ -58,6 +58,9 @@ class PlayState extends FlxState
     public var strumLineNotes:FlxTypedGroup<StrumNote>;
     public var playerStrums:FlxTypedGroup<StrumNote>;
     public var opponentStrums:FlxTypedGroup<StrumNote>;
+    private var activeNotesByLane:Array<Array<Note>> = [
+        [], [], [], [], [], [], [], []
+    ];
 
     public var unspawnNotes:Array<Note> = [];
 
@@ -281,33 +284,31 @@ startCountdown();
     if (!generatedMusic || !startedCountdown || endingSong)
         return;
 
-    var i = notes.members.length - 1;
-
-    while (i >= 0)
+    for (lane in 0...4)
     {
-        var note = notes.members[i];
+        var laneNotes = activeNotesByLane[lane];
+        var i = laneNotes.length - 1;
 
-        if (
-            note == null
-            || !note.exists
-            || !note.mustPress
-            || note.wasGoodHit
-            || note.tooLate
-        )
+        while (i >= 0)
         {
+            var note = laneNotes[i];
+
+            if (!note.exists || note.wasGoodHit || note.tooLate)
+            {
+                i--;
+                continue;
+            }
+
+            if (note.strumTime <= Conductor.songPosition)
+            {
+                if (!note.isSustainNote)
+                    playReceptorAnimation(note.noteData, "confirm");
+
+                goodNoteHit(note);
+            }
+
             i--;
-            continue;
         }
-
-        if (note.strumTime <= Conductor.songPosition)
-        {
-            if (!note.isSustainNote)
-                playReceptorAnimation(note.noteData, "confirm");
-
-            goodNoteHit(note);
-        }
-
-        i--;
     }
 }
 
@@ -1113,7 +1114,7 @@ function spawnSustainNotes(limit:Float):Void
 
             sustain.cameras = [camHUD];
 
-            notes.add(sustain);
+            addActiveNote(sustain);
 
             if (sustainData.previous != sustainData.head)
             {
@@ -1208,6 +1209,23 @@ createMobileArrows();
         return group.members[lane];
     }
 
+    inline function laneIndex(note:Note):Int
+    {
+        return note.noteData + (note.mustPress ? 0 : 4);
+    }
+
+    function addActiveNote(note:Note):Void
+    {
+        notes.add(note);
+        activeNotesByLane[laneIndex(note)].push(note);
+    }
+
+    function clearActiveNoteLanes():Void
+    {
+        for (lane in 0...activeNotesByLane.length)
+            activeNotesByLane[lane] = [];
+    }
+
     
 function spawnNotes():Void
 {
@@ -1256,7 +1274,7 @@ function spawnNotes():Void
 
         head.cameras = [camHUD];
 
-        notes.add(head);
+        addActiveNote(head);
 
         if (
             sustainLength > 0
@@ -1396,7 +1414,7 @@ function spawnNotes():Void
         var closest:Note = null;
         var closestDistance:Float = Math.POSITIVE_INFINITY;
 
-        for (note in notes.members)
+        for (note in activeNotesByLane[lane])
         {
             if (
                 note == null
@@ -1431,11 +1449,12 @@ function spawnNotes():Void
 
     function holdLane(lane:Int):Void
     {
-        var i = notes.members.length - 1;
+        var laneNotes = activeNotesByLane[lane];
+        var i = laneNotes.length - 1;
 
         while (i >= 0)
         {
-            var note = notes.members[i];
+            var note = laneNotes[i];
 
             if (
                 note == null
@@ -1459,53 +1478,41 @@ function spawnNotes():Void
 
     function updateOpponentNotes():Void
     {
-        var i = notes.members.length - 1;
-
-        while (i >= 0)
+        for (lane in 4...8)
         {
-            var note = notes.members[i];
+            var laneNotes = activeNotesByLane[lane];
+            var i = laneNotes.length - 1;
 
-            if (
-                note == null
-                || !note.exists
-                || note.mustPress
-                || note.hitByOpponent
-            )
+            while (i >= 0)
             {
+                var note = laneNotes[i];
+
+                if (note.exists && !note.hitByOpponent &&
+                    note.strumTime <= Conductor.songPosition)
+                    opponentNoteHit(note);
+
                 i--;
-                continue;
             }
-
-            if (note.strumTime <= Conductor.songPosition)
-                opponentNoteHit(note);
-
-            i--;
         }
     }
 
     function updateMisses():Void
     {
-        var i = notes.members.length - 1;
-
-        while (i >= 0)
+        for (lane in 0...4)
         {
-            var note = notes.members[i];
+            var laneNotes = activeNotesByLane[lane];
+            var i = laneNotes.length - 1;
 
-            if (
-                note == null
-                || !note.exists
-                || !note.mustPress
-                || note.isSustainNote
-                || note.wasGoodHit
-                || !note.tooLate
-            )
+            while (i >= 0)
             {
-                i--;
-                continue;
-            }
+                var note = laneNotes[i];
 
-            noteMiss(note);
-            i--;
+                if (note.exists && !note.isSustainNote &&
+                    !note.wasGoodHit && note.tooLate)
+                    noteMiss(note);
+
+                i--;
+            }
         }
     }
 
@@ -1668,6 +1675,7 @@ function updateCharactersBeat():Void
 
     function removeNote(note:Note):Void
     {
+        activeNotesByLane[laneIndex(note)].remove(note);
         notes.remove(note, true);
         note.prevNote = null;
         note.nextNote = null;
@@ -1701,6 +1709,7 @@ function updateCharactersBeat():Void
             FlxG.sound.music.stop();
 
         notes.clear();
+        clearActiveNoteLanes();
         unspawnNotes = [];
 
         activeSustains = [];
@@ -1736,6 +1745,7 @@ function updateCharactersBeat():Void
     FlxG.sound.music = null;
 
     notes.clear();
+    clearActiveNoteLanes();
     unspawnNotes = [];
     activeSustains = [];
 
@@ -1895,6 +1905,7 @@ if (countdownSprite != null)
     eventLoader = null;
 }
 
+    clearActiveNoteLanes();
     super.destroy();
    }
 }
