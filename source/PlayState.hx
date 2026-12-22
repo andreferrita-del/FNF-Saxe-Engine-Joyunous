@@ -20,7 +20,7 @@ import openfl.utils.Assets;
 import Song.SaxeNote;
 import states.MainMenuState;
 import flixel.FlxCamera;
-import flixel.system.FlxSound;
+import flixel.sound.FlxSound;
 import characters.Character;
 import stages.StageManager;
 import scripting.SXCManager;
