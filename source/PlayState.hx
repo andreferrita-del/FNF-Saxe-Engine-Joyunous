@@ -925,6 +925,7 @@ function createCharacters():Void
     function createGroups():Void
     {
         notes = new FlxTypedGroup<Note>();
+        notes.active = false;
         add(notes);
     }
 
@@ -1297,12 +1298,14 @@ function spawnNotes():Void
 }
 
 
-    function updateNotePositions():Void
+    function updateNotePositions(elapsed:Float):Void
     {
         for (note in notes.members)
         {
             if (note == null || !note.exists)
                 continue;
+
+            note.update(elapsed);
 
             var receptor = getReceptor(
                 note.mustPress,
@@ -1476,43 +1479,25 @@ function spawnNotes():Void
         }
     }
 
-    function updateOpponentNotes():Void
+    function updateActiveNoteGameplay():Void
     {
-        for (lane in 4...8)
+        var i = notes.members.length - 1;
+
+        while (i >= 0)
         {
-            var laneNotes = activeNotesByLane[lane];
-            var i = laneNotes.length - 1;
+            var note = notes.members[i];
 
-            while (i >= 0)
+            if (note != null && note.exists)
             {
-                var note = laneNotes[i];
-
-                if (note.exists && !note.hitByOpponent &&
+                if (!note.mustPress && !note.hitByOpponent &&
                     note.strumTime <= Conductor.songPosition)
                     opponentNoteHit(note);
-
-                i--;
-            }
-        }
-    }
-
-    function updateMisses():Void
-    {
-        for (lane in 0...4)
-        {
-            var laneNotes = activeNotesByLane[lane];
-            var i = laneNotes.length - 1;
-
-            while (i >= 0)
-            {
-                var note = laneNotes[i];
-
-                if (note.exists && !note.isSustainNote &&
+                else if (note.mustPress && !note.isSustainNote &&
                     !note.wasGoodHit && note.tooLate)
                     noteMiss(note);
-
-                i--;
             }
+
+            i--;
         }
     }
 
@@ -1809,15 +1794,14 @@ function updateCharactersBeat():Void
         return;
 
     spawnNotes();
-    updateNotePositions();
+    updateNotePositions(elapsed);
     updateInputs();
 
     #if mobile
     updateMobileArrows();
     #end
 
-    updateOpponentNotes();
-    updateMisses();
+    updateActiveNoteGameplay();
     updateHUD();
     updateBotplayNotes();
     checkGameOver();
