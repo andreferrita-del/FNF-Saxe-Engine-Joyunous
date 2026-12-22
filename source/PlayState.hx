@@ -1337,7 +1337,7 @@ function spawnNotes():Void
             notes.beginRender();
             var renderCount = 0;
 
-            renderCount < MAX_RENDERED_NOTES_PER_FRAME
+            renderCount < MAX_RENDERED_NOTES_PER_FRAME;
 
             if (receptor == null)
                 continue;
