@@ -57,7 +57,7 @@ class PlayState extends FlxState
     public static var STRUM_X:Float = 42;
     public static var STRUM_X_MIDDLESCROLL:Float = -278;
 
-    public var notes:FlxTypedGroup<Note>;
+    public var notes:SaxeNoteGroup;
     public var strumLineNotes:FlxTypedGroup<StrumNote>;
     public var playerStrums:FlxTypedGroup<StrumNote>;
     public var opponentStrums:FlxTypedGroup<StrumNote>;
@@ -929,7 +929,7 @@ function createCharacters():Void
 
     function createGroups():Void
     {
-        notes = new FlxTypedGroup();
+        notes = new SaxeNoteGroup();
         notes.active = false;
         add(notes);
     }
@@ -1321,42 +1321,45 @@ function spawnNotes():Void
 
 
     function updateNotePositions(elapsed:Float):Void
+{
+    notes.beginRender();
+    var renderCount = 0;
+
+    for (note in notes.members)
     {
-        for (note in notes.members)
+        if (note == null || !note.exists)
+            continue;
+
+        note.update(elapsed);
+
+        var receptor = getReceptor(note.mustPress, note.noteData);
+        if (receptor == null)
+            continue;
+
+        var distance = (
+            note.strumTime - Conductor.songPosition
+        ) * scrollSpeed * songSpeed;
+        distance = Math.max(0, distance);
+
+        if (downScroll)
+            note.y = receptor.y + distance;
+        else
+            note.y = receptor.y - distance;
+
+        note.x = receptor.x + (receptor.width - note.width) / 2;
+
+        if (
+            renderCount < MAX_RENDERED_NOTES_PER_FRAME
+            && note.y + note.height >= -128
+            && note.y <= FlxG.height + 128
+        )
         {
-            if (note == null || !note.exists)
-                continue;
-
-            note.update(elapsed);
-
-            var receptor = getReceptor(
-                note.mustPress,
-                note.noteData
-            );
-
-            notes.beginRender();
-            var renderCount = 0;
-
-            renderCount < MAX_RENDERED_NOTES_PER_FRAME;
-
-            if (receptor == null)
-                continue;
-
-            var distance = (
-    note.strumTime - Conductor.songPosition
-) * scrollSpeed * songSpeed;
-distance = Math.max(0, distance);
-
-if (downScroll)
-    note.y = receptor.y + distance;
-else
-    note.y = receptor.y - distance;
-
-            note.x = receptor.x +
-                (receptor.width - note.width) / 2;
+            notes.addRender(note);
+            renderCount++;
         }
     }
-
+}
+                    
     function updateBPM():Void
     {
         var change = Conductor.getBPMFromSeconds(
