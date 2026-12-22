@@ -3,7 +3,7 @@ package;
 
 import haxe.Json;
 import Song.SwagSong;
-import Song.SaxeNote;
+import Song.SaxeNoteStore;
 import Song.SaxeBPMChange;
 
 import EventParser.SaxeEvent;
@@ -321,7 +321,7 @@ class ChartParser
         return result;
     }
 
-    static function sortNotesIfNeeded(notes:Array<SaxeNote>):Void
+    static function sortNotesIfNeeded(notes:SaxeNoteStore):Void
     {
         var length = notes.length;
 
@@ -330,15 +330,9 @@ class ChartParser
 
         for (i in 1...length)
         {
-            if (notes[i].time < notes[i - 1].time)
+            if (notes.timeAt(i) < notes.timeAt(i - 1))
             {
-                notes.sort(function(a:SaxeNote, b:SaxeNote):Int
-                {
-                    if (a.time < b.time) return -1;
-                    if (a.time > b.time) return 1;
-                    return 0;
-                });
-
+                notes.sortByTime();
                 return;
             }
         }
@@ -369,9 +363,9 @@ class ChartParser
         }
     }
 
-    static function readNotes(reader:SaxeJSONReader):Array<SaxeNote>
+    static function readNotes(reader:SaxeJSONReader):SaxeNoteStore
     {
-        var result:Array<SaxeNote> = [];
+        var result = new SaxeNoteStore();
 
         reader.expect("[");
 
@@ -400,13 +394,13 @@ class ChartParser
                 if (time < 0 || sustain < 0)
                     throw "Saxe Chart: invalid time or duration.";
 
-                result.push({
-                    time: time,
-                    lane: lane,
-                    mustPress: getBool(raw, "mustPress", true),
-                    sustain: sustain,
-                    type: getString(raw, "type", "normal")
-                });
+                result.push(
+                    time,
+                    lane,
+                    getBool(raw, "mustPress", true),
+                    sustain,
+                    getString(raw, "type", "normal")
+                );
             }
 
             reader.skipWhitespace();
@@ -498,7 +492,7 @@ class ChartParser
         var gfVersion:String = "gf";
         var stage:String = "stage";
 
-        var notes:Array<SaxeNote> = [];
+        var notes:SaxeNoteStore = new SaxeNoteStore();
         var bpmChanges:Array<SaxeBPMChange> = [];
         var events:Array<Dynamic> = [];
 
