@@ -1,0 +1,38 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+    <app title="Saxe Engine" file="SaxeEngine"
+         package="com.saxengine.game"
+         path="export"
+         version="0.0.5" company="Saxe Engine" />
+
+    <meta title="Saxe Engine"
+          description="HaxeFlixel rhythm game engine" />
+
+    <window width="1280" height="720"
+            fps="120" background="#101018"
+            hardware="true" vsync="true"
+            orientation="landscape" />
+
+    <window if="desktop" resizable="true" />
+    <window if="mobile" fullscreen="true" />
+
+    <source path="source" />
+
+    <assets path="assets" />
+
+    <!-- Stages -->
+    <assets path="assets/stages"
+            library="Stage_assets" />
+
+    <!-- Songs -->
+    <assets path="assets/data/songs"
+            library="Song" />
+
+    <!-- Game data -->
+    <assets path="assets/data" />
+
+    <haxelib name="flixel" />
+
+    <define name="FLX_NO_DEBUG" />
+</project>

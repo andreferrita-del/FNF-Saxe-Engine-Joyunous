@@ -1,0 +1,1 @@
+Place your charts here in the folder (your music)/data.json or data-normal.json or data-hard.json

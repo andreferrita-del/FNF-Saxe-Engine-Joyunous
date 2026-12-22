@@ -1,0 +1,22 @@
+{
+  "id": "joyunous",
+  "name": "Joyunous",
+  "storyName": "Joyunous",
+  "characters": {
+    "player": "bf",
+    "opponent": "wormholebi",
+    "girlfriend": "gf"
+  },
+  "difficulties": ["Normal"],
+  "defaultDifficulty": "Normal",
+  "startUnlocked": true,
+  "storyMode": false,
+  "freeplay": true,
+  "songs": [
+    {
+      "name": "Joyunous",
+      "character": "wormholebi",
+      "color": "#C400FF"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+
+{
+    "id": "tutorial",
+    "name": "TUTORIAL",
+    "storyName": "TUTORIAL",
+    "weekBackground": "stage",
+    "unlockAfter": null,
+    "songs": [
+        {
+            "name": "Tutorial",
+            "character": "gf",
+            "color": "#9271FD"
+        }
+    ],
+    "difficulties": [
+        "Normal"
+    ],
+    "defaultDifficulty": "Normal",
+    "characters": {
+        "player": "bf",
+        "opponent": "dad",
+        "girlfriend": "gf"
+    },
+    "storyMode": true,
+    "freeplay": true
+}

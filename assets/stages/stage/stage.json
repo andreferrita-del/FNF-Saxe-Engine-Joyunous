@@ -1,0 +1,69 @@
+
+{
+    "name": "stage",
+    "cameraZoom": 0.9,
+    "background": "stageback",
+
+    "boyfriend": {
+        "x": 770,
+        "y": 100
+    },
+
+    "opponent": {
+        "x": 100,
+        "y": 100
+    },
+
+    "girlfriend": {
+        "x": 400,
+        "y": 130
+    },
+
+    "objects": [
+        {
+            "name": "stageBack",
+            "image": "stageback",
+            "x": -600,
+            "y": -200,
+            "scrollX": 0.9,
+            "scrollY": 0.9,
+            "scale": 1.0
+        },
+        {
+            "name": "stageFront",
+            "image": "stagefront",
+            "x": -650,
+            "y": 600,
+            "scrollX": 0.9,
+            "scrollY": 0.9,
+            "scale": 1.1
+        },
+        {
+            "name": "stageLightLeft",
+            "image": "stage_light",
+            "x": -125,
+            "y": -100,
+            "scrollX": 0.9,
+            "scrollY": 0.9,
+            "scale": 1.1
+        },
+        {
+            "name": "stageLightRight",
+            "image": "stage_light",
+            "x": 1225,
+            "y": -100,
+            "scrollX": 0.9,
+            "scrollY": 0.9,
+            "scale": 1.1
+        },
+        {
+            "name": "stageCurtains",
+            "image": "stagecurtains",
+            "x": -700,
+            "y": -300,
+            "scrollX": 1.3,
+            "scrollY": 1.3,
+            "scale": 1.0
+        }
+    ]
+}

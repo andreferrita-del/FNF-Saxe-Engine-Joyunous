@@ -1,0 +1,87 @@
+
+{
+    "image": "DADDY_DEAREST",
+    "scale": 1,
+    "flipX": false,
+    "antialiasing": true,
+    "position": [0, 0],
+    "cameraPosition": [0, 0],
+    "animations": [
+        {
+            "name": "singLEFT",
+            "prefix": "Dad Sing Note LEFT",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -9,
+            "offsetY": 10
+        },
+        {
+            "name": "singDOWN",
+            "prefix": "Dad Sing Note DOWN",
+            "fps": 24,
+            "loop": false,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        {
+            "name": "singUP",
+            "prefix": "Dad Sing Note UP",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -6,
+            "offsetY": 50
+        },
+        {
+            "name": "singRIGHT",
+            "prefix": "Dad Sing Note RIGHT",
+            "fps": 24,
+            "loop": false,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        {
+            "name": "idle",
+            "prefix": "Dad idle dance",
+            "fps": 24,
+            "loop": false,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        {
+            "name": "idle-loop",
+            "prefix": "Dad idle dance",
+            "indices": [10, 11, 12, 12],
+            "fps": 24,
+            "loop": true,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        {
+            "name": "singLEFT-loop",
+            "prefix": "Dad Sing Note LEFT",
+            "indices": [12, 13, 14, 15],
+            "fps": 24,
+            "loop": true,
+            "offsetX": -9,
+            "offsetY": 10
+        },
+        {
+            "name": "singRIGHT-loop",
+            "prefix": "Dad Sing Note RIGHT",
+            "indices": [15, 16, 17, 18],
+            "fps": 24,
+            "loop": true,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        {
+            "name": "singUP-loop",
+            "prefix": "Dad Sing Note UP",
+            "indices": [56, 57, 58, 59],
+            "fps": 24,
+            "loop": true,
+            "offsetX": -6,
+            "offsetY": 50
+        }
+    ]
+}

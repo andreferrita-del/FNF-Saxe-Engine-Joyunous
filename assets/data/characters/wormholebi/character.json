@@ -1,0 +1,51 @@
+{
+  "image": "wormholebi",
+  "scale": 1,
+  "flipX": false,
+  "antialiasing": true,
+  "position": [150, 160],
+  "cameraPosition": [0, 250],
+  "singDuration": 6.1,
+  "animations": [
+    {
+      "name": "singLEFT",
+      "prefix": "Left",
+      "fps": 24,
+      "loop": false,
+      "offsetX": 0,
+      "offsetY": -170
+    },
+    {
+      "name": "idle",
+      "prefix": "Idle",
+      "fps": 24,
+      "loop": false,
+      "offsetX": 0,
+      "offsetY": -170
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down",
+      "fps": 24,
+      "loop": false,
+      "offsetX": 0,
+      "offsetY": -170
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up",
+      "fps": 24,
+      "loop": false,
+      "offsetX": 0,
+      "offsetY": -170
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right",
+      "fps": 24,
+      "loop": false,
+      "offsetX": 0,
+      "offsetY": -170
+    }
+  ]
+}
