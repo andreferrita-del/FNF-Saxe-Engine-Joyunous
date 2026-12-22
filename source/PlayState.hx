@@ -51,13 +51,13 @@ class PlayState extends FlxState
     var noteType:String;
 }> = [];
 
-    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1064;
+    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 512;
     static inline var MIN_SPAWN_LOOKAHEAD:Float = 50;
 
     public static var STRUM_X:Float = 42;
     public static var STRUM_X_MIDDLESCROLL:Float = -278;
 
-    public var notes:SaxeNoteGroup;
+    public var notes:FlxTypedGroup<Note>;
     public var strumLineNotes:FlxTypedGroup<StrumNote>;
     public var playerStrums:FlxTypedGroup<StrumNote>;
     public var opponentStrums:FlxTypedGroup<StrumNote>;
@@ -929,7 +929,7 @@ function createCharacters():Void
 
     function createGroups():Void
     {
-        notes = new SaxeNoteGroup();
+        notes = new FlxTypedGroup();
         notes.active = false;
         add(notes);
     }
@@ -946,7 +946,7 @@ function createCharacters():Void
 
     var limitingIndex = chartNoteIndex + availableSlots;
     if (limitingIndex < total)
-        limit = Math.min(limit, SONG.notes[limitingIndex].time);
+        limit = Math.min(limit, SONG.notes.timeAt(limitingIndex));
 
     return Math.max(limit, minimumLimit);
 }
@@ -1261,18 +1261,17 @@ function spawnNotes():Void
     while (chartNoteIndex < total)
     {
         var noteIndex = chartNoteIndex;
-var chartNote = SONG.notes[noteIndex];
-var noteTime = chartNote.time;
+        var noteTime = SONG.notes.timeAt(noteIndex);
 
-if (noteTime >= limit)
-    break;
+        if (noteTime >= limit)
+            break;
 
-chartNoteIndex++;
+        chartNoteIndex++;
 
-var noteLane = chartNote.lane;
-var mustPress = chartNote.mustPress;
-var sustainLength = chartNote.sustain;
-var noteType = chartNote.type;
+        var noteLane = SONG.notes.laneAt(noteIndex);
+        var mustPress = SONG.notes.mustPressAt(noteIndex);
+        var sustainLength = SONG.notes.sustainAt(noteIndex);
+        var noteType = SONG.notes.typeAt(noteIndex);
 
         var head = new Note(
             noteTime,
@@ -1322,45 +1321,42 @@ var noteType = chartNote.type;
 
 
     function updateNotePositions(elapsed:Float):Void
-{
-    notes.beginRender();
-    var renderCount = 0;
-
-    for (note in notes.members)
     {
-        if (note == null || !note.exists)
-            continue;
-
-        note.update(elapsed);
-
-        var receptor = getReceptor(note.mustPress, note.noteData);
-        if (receptor == null)
-            continue;
-
-        var distance = (
-            note.strumTime - Conductor.songPosition
-        ) * scrollSpeed * songSpeed;
-        distance = Math.max(0, distance);
-
-        if (downScroll)
-            note.y = receptor.y + distance;
-        else
-            note.y = receptor.y - distance;
-
-        note.x = receptor.x + (receptor.width - note.width) / 2;
-
-        if (
-            renderCount < MAX_RENDERED_NOTES_PER_FRAME
-            && note.y + note.height >= -128
-            && note.y <= FlxG.height + 128
-        )
+        for (note in notes.members)
         {
-            notes.addRender(note);
-            renderCount++;
+            if (note == null || !note.exists)
+                continue;
+
+            note.update(elapsed);
+
+            var receptor = getReceptor(
+                note.mustPress,
+                note.noteData
+            );
+
+            notes.beginRender();
+            var renderCount = 0;
+
+            renderCount < MAX_RENDERED_NOTES_PER_FRAME;
+
+            if (receptor == null)
+                continue;
+
+            var distance = (
+    note.strumTime - Conductor.songPosition
+) * scrollSpeed * songSpeed;
+distance = Math.max(0, distance);
+
+if (downScroll)
+    note.y = receptor.y + distance;
+else
+    note.y = receptor.y - distance;
+
+            note.x = receptor.x +
+                (receptor.width - note.width) / 2;
         }
     }
-}
-                    
+
     function updateBPM():Void
     {
         var change = Conductor.getBPMFromSeconds(
@@ -1541,6 +1537,7 @@ var noteType = chartNote.type;
         if (note.hitCausesMiss)
         {
             noteMiss(note);
+            removeNote(note);
             return;
         }
 
