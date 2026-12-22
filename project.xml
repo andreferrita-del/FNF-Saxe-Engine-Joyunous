@@ -1,12 +1,12 @@
 
 <?xml version="1.0" encoding="utf-8"?>
 <project>
-    <app title="Saxe Engine" file="SaxeEngine"
-         package="com.saxengine.game"
+    <app title="FNF' Joyunous Port" file="joyjoy"
+         package="com.joyjoy.joynousnh"
          path="export"
          version="0.0.5" company="Saxe Engine" />
 
-    <meta title="Saxe Engine"
+    <meta title="FNF' Joyunous Port"
           description="HaxeFlixel rhythm game engine" />
 
     <window width="1280" height="720"
