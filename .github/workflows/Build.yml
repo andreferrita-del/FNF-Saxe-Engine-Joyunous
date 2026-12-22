@@ -43,7 +43,7 @@ jobs:
             ~/.gradle/caches
             ~/.android/build-cache
             export
-          key: android-${{ runner.os }}-${{ hashFiles('**/Project.xml', '**/*.hxml', '**/haxelib.json') }}
+          key: android-${{ runner.os }}-${{ hashFiles('**/project.xml', '**/*.hxml', '**/haxelib.json') }}
           restore-keys: |
             android-${{ runner.os }}-
 
@@ -118,7 +118,7 @@ jobs:
             C:\Users\runneradmin\haxelib
             C:\Users\runneradmin\.lime
             export
-          key: windows-${{ runner.os }}-haxe4.2.5-${{ hashFiles('**/Project.xml', '**/*.hxml', '**/haxelib.json') }}
+          key: windows-${{ runner.os }}-haxe4.2.5-${{ hashFiles('**/project.xml', '**/*.hxml', '**/haxelib.json') }}
           restore-keys: |
             windows-${{ runner.os }}-haxe4.2.5-
             windows-${{ runner.os }}-

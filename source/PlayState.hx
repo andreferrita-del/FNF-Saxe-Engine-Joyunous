@@ -20,7 +20,6 @@ import openfl.utils.Assets;
 import Song.SaxeNote;
 import states.MainMenuState;
 import flixel.FlxCamera;
-import flixel.sound.FlxSound;
 import characters.Character;
 import stages.StageManager;
 import scripting.SXCManager;
@@ -60,7 +59,6 @@ class PlayState extends FlxState
     public var strumLineNotes:FlxTypedGroup<StrumNote>;
     public var playerStrums:FlxTypedGroup<StrumNote>;
     public var opponentStrums:FlxTypedGroup<StrumNote>;
-    private var vocals:FlxSound;
 
     public var unspawnNotes:Array<Note> = [];
 
@@ -461,19 +459,6 @@ function finishCountdown():Void
     try
     {
         FlxG.sound.playMusic(musicPath, 1, false);
-
-        if (SONG.needsVoices)
-        {
-            var vocalsPath:String =
-                "assets/data/songs/" +
-                Song.formatToSongPath(SONG.song) +
-                "-voices.ogg";
-
-            if (Assets.exists(vocalsPath))
-                vocals = FlxG.sound.play(vocalsPath, 1, false);
-            else
-                trace("Saxe: Vocal track not found: " + vocalsPath);
-        }
     }
     catch (e:Dynamic)
     {
@@ -1668,7 +1653,6 @@ function updateCharactersBeat():Void
 
         if (FlxG.sound.music != null)
             FlxG.sound.music.stop();
-        stopVocals();
 
         notes.clear();
         unspawnNotes = [];
@@ -1704,7 +1688,6 @@ function updateCharactersBeat():Void
 
     music.stop();
     FlxG.sound.music = null;
-    stopVocals();
 
     notes.clear();
     unspawnNotes = [];
@@ -1717,16 +1700,6 @@ function updateCharactersBeat():Void
         () -> new states.FreeplayState()
     );
 }
-
-private function stopVocals():Void
-{
-    if (vocals != null)
-    {
-        vocals.stop();
-        vocals = null;
-    }
-}
-
     override public function update(elapsed:Float):Void
 {
     if (
@@ -1737,14 +1710,6 @@ private function stopVocals():Void
     {
         Conductor.lastSongPos = Conductor.songPosition;
         Conductor.songPosition = FlxG.sound.music.time;
-
-        if (vocals != null && vocals.playing)
-        {
-            var drift:Float = vocals.time - FlxG.sound.music.time;
-
-            if (Math.abs(drift) > 100)
-                vocals.time = FlxG.sound.music.time;
-        }
     }
 
     updateBPM();
@@ -1756,7 +1721,6 @@ private function stopVocals():Void
     {
         if (FlxG.sound.music != null)
             FlxG.sound.music.stop();
-        stopVocals();
 
         if (countdownTimer != null)
         {

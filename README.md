@@ -11,7 +11,7 @@ A Friday night Funkin' Engine
 
 ## status
 
-[![Build Saxe](https://github.com/andreferrita-del/FNF-Saxe-Engine/actions/workflows/Build.yml/badge.svg)](https://github.com/andreferrita-del/FNF-Saxe-Engine/actions/workflows/Build.yml)
+[![Build Saxe](https://github.com/andreferrita-del/FNF-Saxe-Engine-Joyunous/actions/workflows/Build.yml/badge.svg)](https://github.com/andreferrita-del/FNF-Saxe-Engine-Joyunous/actions/workflows/Build.yml)
 
 ## Install
 
