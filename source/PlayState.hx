@@ -1336,13 +1336,14 @@ function spawnNotes():Void
                 continue;
 
             var distance = (
-                note.strumTime - Conductor.songPosition
-            ) * scrollSpeed * songSpeed;
+    note.strumTime - Conductor.songPosition
+) * scrollSpeed * songSpeed;
+distance = Math.max(0, distance);
 
-            if (downScroll)
-                note.y = receptor.y + distance;
-            else
-                note.y = receptor.y - distance;
+if (downScroll)
+    note.y = receptor.y + distance;
+else
+    note.y = receptor.y - distance;
 
             note.x = receptor.x +
                 (receptor.width - note.width) / 2;
